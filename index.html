@@ -1246,7 +1246,7 @@ async function loadEstudiantesFinanzas(){
       const est = o ? o.estado : r[iEst].trim();
       const e = norm(est);
       const rank = e === 'retirado' ? 1 : (e === 'cambio de paralelo' ? 2 : 0);
-      return { r, est, rank, label: (o && o.fecha) ? est + ' · ' + o.fecha : est };
+      return { r, est, rank, label: rank === 2 ? 'Cambio' : est, full: (o && o.fecha) ? est + ' · ' + o.fecha : est };
     });
   const ordenadas = [0,1,2].reduce((acc, k) => acc.concat(filas.filter(x => x.rank === k)), []);
 
@@ -1282,7 +1282,7 @@ async function loadEstudiantesFinanzas(){
     const tagClass = x.rank > 0 ? 'tag-gris' : (norm(x.est) === 'pendiente' ? 'tag-pend' : 'tag-ok');
     html += x.rank > 0 ? '<tr class="fin-row-retirado">' : '<tr>';
     html += `<td class="fin-sticky-1">${row[iNom]}</td>`;
-    html += `<td class="fin-sticky-2"><span class="tag ${tagClass}">${x.label}</span></td>`;
+    html += `<td class="fin-sticky-2"><span class="tag ${tagClass}" title="${x.full}">${x.label}</span></td>`;
     conceptCols.forEach(c=>{
       const val = parseMoney(row[c.index]);
       html += val > 0
