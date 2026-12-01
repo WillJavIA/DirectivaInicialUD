@@ -186,13 +186,10 @@
     background-size:9px 9px;
     border-radius:var(--radius-card);
     padding:30px 26px;
-    display:flex; flex-direction:column; gap:30px;
+    display:flex; flex-wrap:wrap; gap:22px;
   }
-  .cork-row{display:grid; gap:24px;}
-  .cork-current{grid-template-columns:repeat(3, minmax(0,1fr));}
-  .cork-old{grid-template-columns:repeat(3, minmax(0,230px));}
   .note{
-    min-height:150px;
+    width:190px; min-height:150px;
     padding:16px 14px 14px;
     border-radius:3px;
     box-shadow:2px 5px 10px rgba(0,0,0,.22);
@@ -211,7 +208,6 @@
   .note.note-old h3, .note.note-old p{color:#a3a3a3;}
   .nav-update-dot{display:inline-block; width:8px; height:8px; border-radius:50%; background:#E1583A; margin-left:5px; vertical-align:middle;}
   .note p{font-size:12.8px; margin:0; color:#3c3220;}
-  .note p + p{margin-top:6px;}
   .note time{display:block; margin-top:10px; font-size:11px; color:#5c4f34; font-weight:700;}
   .n1{background:#FFE49C; transform:rotate(-3deg);}
   .n2{background:#CFE0F5; transform:rotate(2deg);}
@@ -219,6 +215,8 @@
   .n4{background:#D7C9F5; transform:rotate(2.5deg);}
   .n5{background:#FFD8A6; transform:rotate(-2deg);}
   .n6{background:#CDEAD3; transform:rotate(1.8deg);}
+  .n7{background:#F8CFCF; transform:rotate(-1.8deg);}
+  .n8{background:#CFEFF0; transform:rotate(2.2deg);}
   .note.ghost{
     background:rgba(255,255,255,.18); box-shadow:none;
     border:1.5px dashed rgba(255,255,255,.55); color:#fff;
@@ -226,19 +224,6 @@
     transform:none;
   }
   .note.ghost::before{display:none;}
-  .note.note-current{min-height:210px; padding:20px 18px 16px;}
-  .note.note-current h3{font-size:16.5px; margin-bottom:8px;}
-  .note.note-current p{font-size:14px; line-height:1.45;}
-  .note.note-current time{font-size:12px;}
-  @media (max-width:760px){
-    .cork-current{grid-template-columns:1fr;}
-    .note.note-current{min-height:0;}
-    .cork-old{grid-template-columns:repeat(2, minmax(0,1fr));}
-  }
-  @media (max-width:420px){
-    .corkboard{padding:26px 18px;}
-    .cork-old{grid-template-columns:1fr;}
-  }
 
   /* ---------- Calendario ---------- */
   .cal-controls{display:flex; align-items:center; justify-content:space-between; margin-bottom:16px; flex-wrap:wrap; gap:10px;}
@@ -403,8 +388,6 @@
   .fin-table th, .fin-table td{padding:9px 10px; border-bottom:1px solid var(--border); white-space:nowrap;}
   .fin-table thead th{color:var(--muted); font-weight:700; font-size:11.5px; text-align:left; background:var(--surface);}
   .fin-sticky-1{position:sticky; left:0; background:var(--surface); z-index:2; width:190px; cursor:pointer;}
-  .fin-table td.fin-sticky-1{white-space:normal; overflow-wrap:anywhere; line-height:1.3; padding-left:34px; text-indent:-24px;}
-  .fin-num{display:inline-block; width:24px; text-indent:0; color:var(--muted); font-size:11.5px; font-variant-numeric:tabular-nums;}
   .fin-sticky-2{position:sticky; left:190px; background:var(--surface); z-index:2; width:110px; border-right:1px solid var(--border);}
   .fin-total-col{width:90px; font-weight:700;}
   .fin-concepto-col{width:100px;}
@@ -427,7 +410,7 @@
   .tag-neutral{background:var(--surface-soft); color:var(--muted); border:1px solid var(--border);}
   .tel-missing{font-size:12px; color:var(--muted); font-style:italic;}
   .tag-ok{background:#DCF3E1; color:#1E7B34;}
-  .tag-gris{background:#E6EAF1; color:#6B7689;}
+  .tag-gris{background:#E6EAF1; color:#6B7689; display:inline-block; white-space:normal; line-height:1.2;}
   .fin-table tbody tr.fin-row-retirado td{background:#F4F6FA; color:#8A94A6;}
   .fin-table tbody tr.fin-row-retirado td.fin-cell-pend{color:#B5BDCB;}
   .table-note{font-size:12px; color:var(--muted); margin-top:8px;}
@@ -691,39 +674,41 @@
     <!-- ---- PIZARRA ---- -->
     <section class="view" id="view-pizarra">
       <div class="corkboard">
-        <div class="cork-row cork-current">
-          <div class="note n5 note-current">
-            <h3>Halloween: ¡Rock Your Body UD Fest! <span style="white-space:nowrap">2026-2027</span></h3>
-            <p>Evento nocturno UD, $5 por niño, valores serán descontados de los fondos del curso aportados por ustedes.</p>
-            <p>Incluye manilla de acceso para el niño y 1 representante.</p>
-            <p>Manillas adicionales: $2.50 c/u (se cancelan por separado).</p>
-            <p><strong>Manualidades por estudiante:</strong> plazo 26 Oct (consultas con el Docente de Inglés).</p>
-            <time>28 de octubre · 18:00 a 22:00</time>
-          </div>
-          <div class="note n6 note-current">
-            <h3>Día de Difuntos y Fiestas de Cuenca</h3>
-            <p>Compartir "Colada Morada y Guagua de Pan" para los niños y 2 profesores en el aula.</p>
-            <p>$1.50 por persona.</p>
-            <time>29 de octubre</time>
-          </div>
-          <div class="note n4 note-current">
-            <h3>Aporte fondo de actividades</h3>
-            <p>$60 para el fondo del Nivel Inicial. Se cubre en dos pagos: el primero hasta el 30 Sep 2026, el segundo hasta el 30 Nov 2026.</p>
-          </div>
+        <div class="note n7 note-current">
+          <h3>El Gran Circo de la Navidad</h3>
+          <p>Unitec presenta: «Donde la magia nos une y los sueños cobran vida». Teatro Pumapungo, Cuenca · 18h30 · Entrada general $7.</p>
+          <time>17 de diciembre</time>
         </div>
-        <div class="cork-row cork-old">
-          <div class="note n3 note-old">
-            <h3>Cumpleaños tutora, profesora Stefy</h3>
-            <p>23 de septiembre. ¡Todos nos alegramos y nos haremos presentes!</p>
-          </div>
-          <div class="note n2 note-old">
-            <h3>Primera Reunión de Presidentes</h3>
-            <p>Conformación del Comité Central · 15 Sep, 08:00 am.</p>
-          </div>
-          <div class="note n1 note-old">
-            <h3>Bienvenida al año escolar</h3>
-            <p>¡Arrancamos el período 2026-2027! Reunión General de Padres de Familia · 08 Sep, 18:00.</p>
-          </div>
+        <div class="note n8 note-current">
+          <h3>Concurso de Decoración de Ventanas</h3>
+          <p>Organiza el Consejo Estudiantil de Unitec. Consulta el PDF con las directrices y la rúbrica de evaluación.</p>
+          <time>22 de diciembre</time>
+        </div>
+        <div class="note n4 note-current">
+          <h3>Aporte fondo de actividades</h3>
+          <p>$60 para el fondo del Nivel Inicial. Se cubre en dos pagos: el primero hasta el 30 Sep 2026, el segundo hasta el 30 Nov 2026.</p>
+        </div>
+        <div class="note n5 note-current">
+          <h3>Halloween</h3>
+          <p>Actividad en coordinación con el Comité Central de Padres de Familia de UD (pendiente directrices).</p>
+          <time>29 de octubre</time>
+        </div>
+        <div class="note n6 note-current">
+          <h3>Día de Difuntos y Fiestas de Cuenca</h3>
+          <p>Por el momento se hará un compartir típico con los pequeños: "Colada Morada y Guagua de Pan".</p>
+          <time>29 de octubre</time>
+        </div>
+        <div class="note n3 note-old">
+          <h3>Cumpleaños tutora, profesora Stefy</h3>
+          <p>23 de septiembre. ¡Todos nos alegramos y nos haremos presentes!</p>
+        </div>
+        <div class="note n2 note-old">
+          <h3>Primera Reunión de Presidentes</h3>
+          <p>Conformación del Comité Central · 15 Sep, 08:00 am.</p>
+        </div>
+        <div class="note n1 note-old">
+          <h3>Bienvenida al año escolar</h3>
+          <p>¡Arrancamos el período 2026-2027! Reunión General de Padres de Familia · 08 Sep, 18:00.</p>
         </div>
       </div>
     </section>
@@ -855,8 +840,6 @@
 /* ============ DATA ============ */
 const miembros = [
   {nombre:"Gabriela Coronel", tel:"0979178176", estudiante:"Juan Daniel Briones"},
-  {nombre:"Emily Burt", tel:"+18157155504", estudiante:"Logan Burt"},
-  {nombre:"Jacob Burt", tel:"+18159227952", estudiante:"Logan Burt"},
   {nombre:"Dayana Rodríguez", tel:"0987262962", estudiante:"Amira Fiorella Delgado Rodríguez", nuevo:"07-Oct"},
   {nombre:"Katherine Rodríguez", tel:"0999784356", estudiante:"Martina Elvay"},
   {nombre:"Miguel Elvay", tel:"0987589998", estudiante:"Martina Elvay"},
@@ -872,6 +855,8 @@ const miembros = [
   {nombre:"William Javier Llumiquinga Yar", tel:"0998340152", estudiante:"Joaquín Sebastián Llumiquinga G."},
   {nombre:"Ángel Oswaldo Pérez Torres", tel:"0997238250", estudiante:"Juan Pérez", retirado:"07-Oct"},
   {nombre:"Anita Alarcón (mamá)", tel:"0989074441", estudiante:"Juan Pérez", retirado:"07-Oct"},
+  {nombre:"Emily Burt", tel:"+18157155504", estudiante:"Logan Burt", paralelo:true},
+  {nombre:"Jacob Burt", tel:"+18159227952", estudiante:"Logan Burt", paralelo:true},
 ];
 
 const profesores = [
@@ -888,7 +873,6 @@ const profesores = [
 
 const estudiantesFin = [
   {n:"Briones Juan Daniel"},
-  {n:"Burt Logan"},
   {n:"Delgado Rodríguez Amira Fiorella", nuevo:"07-Oct"},
   {n:"Elvay Martina"},
   {n:"Llumiquinga Joaquin Sebastián"},
@@ -899,7 +883,8 @@ const estudiantesFin = [
   {n:"Quizhpi Emmanuel"},
   {n:"Sánchez María Paz"},
   {n:"Zurita Santi"},
-  {n:"Pérez Juan", retirado:"07-Oct"}
+  {n:"Pérez Juan", retirado:"07-Oct"},
+  {n:"Burt Logan", paralelo:true}
 ];
 
 const eventos = [
@@ -907,8 +892,10 @@ const eventos = [
   {fecha:"2026-09-15", hora:"08:00", titulo:"Primera Reunión de Presidentes - Comité Central", desc:"Unitec Discovery", old:true},
   {fecha:"2026-09-23", hora:"", titulo:"Cumpleaños profe Stefy", desc:"Unitec Discovery", old:true},
   {fecha:"2026-09-30", hora:"", titulo:"Plazo cuota 1 de 2 · $30 · Fondo Nivel Inicial UD", desc:"Unitec Discovery"},
-  {fecha:"2026-10-28", hora:"18:00", titulo:"¡Rock Your Body UD Fest! · Halloween (18:00 a 22:00)", desc:"$5 por niño, descontado del fondo del curso. Incluye manilla para el niño y 1 representante. Manillas adicionales $2.50 (pago aparte)"},
-  {fecha:"2026-10-29", hora:"", titulo:"Día de Difuntos", desc:"Día de Difuntos y Fiestas de Cuenca: Colada Morada y Guagua de Pan para los niños y 2 profesores en el aula · $1.50 por persona"}
+  {fecha:"2026-10-29", hora:"", titulo:"Halloween", desc:"Actividad en coordinación con el Comité Central de Padres de Familia de UD (pendiente directrices)"},
+  {fecha:"2026-10-29", hora:"", titulo:"Día de Difuntos", desc:"Día de Difuntos y Fiestas de Cuenca: compartir típico con los pequeños, Colada Morada y Guagua de Pan"},
+  {fecha:"2026-12-17", hora:"18:30", titulo:"Circo de la Navidad", desc:"Unitec presenta El Gran Circo de la Navidad · Teatro Pumapungo, Cuenca · Entrada general $7"},
+  {fecha:"2026-12-22", hora:"", titulo:"Concurso de ventanas", desc:"Concurso de Decoración de Ventanas · Organiza el Consejo Estudiantil de Unitec (directrices y rúbrica en el PDF)"}
 ];
 
 /* ============ NAV ============ */
@@ -988,6 +975,7 @@ function renderMiembros(filter=''){
     .filter(m => m.nombre.toLowerCase().includes(f) || m.estudiante.toLowerCase().includes(f))
     .map(m => {
       if(m.retirado) return personRow(m.nombre, 'Representó a '+m.estudiante+'<br><span class="tag-estado tag-retirado">Estudiante retirado · '+m.retirado+'</span>', m.tel, false, true);
+      if(m.paralelo) return personRow(m.nombre, 'Representa a '+m.estudiante+'<br><span class="tag-estado tag-retirado">Cambio de Paralelo</span>', m.tel, false, true);
       if(m.nuevo) return personRow(m.nombre, 'Representa a '+m.estudiante+'<br><span class="tag-estado tag-nuevo">Nuevo ingreso · '+m.nuevo+'</span>', m.tel);
       return personRow(m.nombre, 'Representa a '+m.estudiante, m.tel);
     })
@@ -999,13 +987,15 @@ function renderEstudiantes(filter=''){
   list.innerHTML = estudiantesFin
     .filter(e => e.n.toLowerCase().includes(f))
     .map((e, i) => {
-      const tag = e.retirado
+      const tag = e.paralelo
+        ? `<div class="person-sub"><span class="tag-estado tag-retirado">Cambio de Paralelo</span></div>`
+        : e.retirado
         ? `<div class="person-sub"><span class="tag-estado tag-retirado">Retirado · ${e.retirado}</span></div>`
         : e.nuevo
         ? `<div class="person-sub"><span class="tag-estado tag-nuevo">Nuevo ingreso · ${e.nuevo}</span></div>`
         : '';
       return `
-      <div class="person-row${e.retirado ? ' is-retired' : ''}">
+      <div class="person-row${(e.retirado || e.paralelo) ? ' is-retired' : ''}">
         <span class="row-index">${i+1}</span>
         <div class="avatar">${iniciales(e.n)}</div>
         <div class="person-info">
@@ -1230,33 +1220,16 @@ async function loadEstudiantesFinanzas(){
   const res = await fetch(CSV_ESTUDIANTES);
   if(!res.ok) throw new Error('estudiantes no disponible');
   const rows = parseCSV(await res.text());
-  const norm = s => (s || '').toLowerCase().trim();
-  // La fila de encabezados es la que contiene "Estudiante" (no se asume que sea la primera)
-  let headerIdx = rows.findIndex(r => r.some(h => norm(h) === 'estudiante'));
-  if(headerIdx === -1) headerIdx = 0;
-  const header = rows[headerIdx];
-
-  // Columnas ubicadas por su título, no por posición: así la tabla no se
-  // desarma si en el Sheet se agrega una columna de numeración o se mueve algo.
-  const findCol = (...nombres) => header.findIndex(h => nombres.includes(norm(h)));
-  let iEst = findCol('estudiante');
-  if(iEst === -1) iEst = 0;
-  let iEstado = findCol('estado');
-  if(iEstado === -1) iEstado = iEst + 1;
-  let iTotal = findCol('total', 'aporte total', 'total aportes', 'total aportado');
-  if(iTotal === -1) iTotal = iEstado + 1;
-
-  const esRetirado = r => norm(r[iEstado]) === 'retirado';
-  const filas = rows.slice(headerIdx + 1).filter(r => norm(r[iEst]) !== '' && norm(r[iEstado]) !== '');
+  const header = rows[0];
+  const esRetirado = r => ['retirado','cambio de paralelo'].includes((r[1] || '').toLowerCase().trim());
+  const filas = rows.slice(1).filter(r => r[0] && r[1] && r[1].trim() !== '');
   // Activos primero (en su orden del Sheet) y los retirados al final
   const dataRows = filas.filter(r => !esRetirado(r)).concat(filas.filter(esRetirado));
 
-  const fijas = [iEst, iEstado, iTotal];
   const conceptCols = [];
-  for(let c=0; c<header.length; c++){
-    if(fijas.includes(c)) continue;
+  for(let c=3; c<header.length; c++){
     if(header[c] && header[c].trim() !== ''){
-      conceptCols.push({ index:c, nombre: header[c].trim() });
+      conceptCols.push({ index:c, nombre: header[c] });
     }
   }
 
@@ -1280,14 +1253,12 @@ async function loadEstudiantesFinanzas(){
   html += '<th class="fin-total-col">Total</th>';
   html += '</tr></thead><tbody>';
 
-  let numActivo = 0; // numeración solo para estudiantes activos (los retirados no cuentan)
   dataRows.forEach(row=>{
-    const estado = (row[iEstado] || '').trim() || 'Pendiente';
+    const estado = row[1] || 'Pendiente';
     const retirado = esRetirado(row);
     const tagClass = retirado ? 'tag-gris' : (estado.toLowerCase().trim() === 'pendiente' ? 'tag-pend' : 'tag-ok');
     html += retirado ? '<tr class="fin-row-retirado">' : '<tr>';
-    const num = retirado ? '' : String(++numActivo);
-    html += `<td class="fin-sticky-1"><span class="fin-num">${num}</span>${(row[iEst] || '').trim()}</td>`;
+    html += `<td class="fin-sticky-1">${row[0]}</td>`;
     html += `<td class="fin-sticky-2"><span class="tag ${tagClass}">${estado}</span></td>`;
     conceptCols.forEach(c=>{
       const val = parseMoney(row[c.index]);
@@ -1295,7 +1266,7 @@ async function loadEstudiantesFinanzas(){
         ? `<td>$${val.toFixed(2)}</td>`
         : `<td class="fin-cell-pend">—</td>`;
     });
-    html += `<td class="fin-total-col">$${parseMoney(row[iTotal]).toFixed(2)}</td>`;
+    html += `<td class="fin-total-col">$${parseMoney(row[2]).toFixed(2)}</td>`;
     html += '</tr>';
   });
   html += '</tbody></table>';
