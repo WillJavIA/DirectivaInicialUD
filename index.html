@@ -205,7 +205,7 @@
   .note.note-old::before{background:#9a9a9a;}
   .note.note-current::before{background:#c0392b;}
   .note h3{font-size:14.5px; margin-bottom:6px; line-height:1.3;}
-  .note.note-old h3, .note.note-old p{color:#a3a3a3;}
+  .note.note-old h3, .note.note-old p, .note.note-old time{color:#a3a3a3;}
   .nav-update-dot{display:inline-block; width:8px; height:8px; border-radius:50%; background:#E1583A; margin-left:5px; vertical-align:middle;}
   .note p{font-size:12.8px; margin:0; color:#3c3220;}
   .note time{display:block; margin-top:10px; font-size:11px; color:#5c4f34; font-weight:700;}
@@ -411,6 +411,8 @@
   .tel-missing{font-size:12px; color:var(--muted); font-style:italic;}
   .tag-ok{background:#DCF3E1; color:#1E7B34;}
   .tag-gris{background:#E6EAF1; color:#6B7689; display:inline-block; white-space:normal; line-height:1.2;}
+  .fin-table td.fin-sticky-1{white-space:normal; overflow-wrap:anywhere; line-height:1.25;}
+  .fin-table td.fin-sticky-2{white-space:normal;}
   .fin-table tbody tr.fin-row-retirado td{background:#F4F6FA; color:#8A94A6;}
   .fin-table tbody tr.fin-row-retirado td.fin-cell-pend{color:#B5BDCB;}
   .table-note{font-size:12px; color:var(--muted); margin-top:8px;}
@@ -686,14 +688,16 @@
         </div>
         <div class="note n4 note-current">
           <h3>Aporte fondo de actividades</h3>
-          <p>$60 para el fondo del Nivel Inicial. Se cubre en dos pagos: el primero hasta el 30 Sep 2026, el segundo hasta el 30 Nov 2026.</p>
+          <p>$60 para el fondo del Nivel Inicial, en dos pagos: el primero hasta el 30 Sep 2026 y el segundo hasta el 15 Ene 2027.</p>
+          <time>Segundo pago: 15 de enero</time>
         </div>
-        <div class="note n5 note-current">
+        <div style="flex-basis:100%; height:0; margin-top:-22px;" aria-hidden="true"></div>
+        <div class="note n5 note-old">
           <h3>Halloween</h3>
           <p>Actividad en coordinación con el Comité Central de Padres de Familia de UD (pendiente directrices).</p>
           <time>29 de octubre</time>
         </div>
-        <div class="note n6 note-current">
+        <div class="note n6 note-old">
           <h3>Día de Difuntos y Fiestas de Cuenca</h3>
           <p>Por el momento se hará un compartir típico con los pequeños: "Colada Morada y Guagua de Pan".</p>
           <time>29 de octubre</time>
@@ -855,8 +859,8 @@ const miembros = [
   {nombre:"William Javier Llumiquinga Yar", tel:"0998340152", estudiante:"Joaquín Sebastián Llumiquinga G."},
   {nombre:"Ángel Oswaldo Pérez Torres", tel:"0997238250", estudiante:"Juan Pérez", retirado:"07-Oct"},
   {nombre:"Anita Alarcón (mamá)", tel:"0989074441", estudiante:"Juan Pérez", retirado:"07-Oct"},
-  {nombre:"Emily Burt", tel:"+18157155504", estudiante:"Logan Burt", paralelo:true},
-  {nombre:"Jacob Burt", tel:"+18159227952", estudiante:"Logan Burt", paralelo:true},
+  {nombre:"Emily Burt", tel:"+18157155504", estudiante:"Logan Burt", paralelo:"18-Nov"},
+  {nombre:"Jacob Burt", tel:"+18159227952", estudiante:"Logan Burt", paralelo:"18-Nov"},
 ];
 
 const profesores = [
@@ -878,13 +882,13 @@ const estudiantesFin = [
   {n:"Llumiquinga Joaquin Sebastián"},
   {n:"Mejía David"},
   {n:"Ochoa Eduardo"},
-  {n:"Paula Sánchez"},
   {n:"Perelli Martina"},
   {n:"Quizhpi Emmanuel"},
   {n:"Sánchez María Paz"},
+  {n:"Sánchez Paula"},
   {n:"Zurita Santi"},
   {n:"Pérez Juan", retirado:"07-Oct"},
-  {n:"Burt Logan", paralelo:true}
+  {n:"Burt Logan", paralelo:"18-Nov"}
 ];
 
 const eventos = [
@@ -892,10 +896,11 @@ const eventos = [
   {fecha:"2026-09-15", hora:"08:00", titulo:"Primera Reunión de Presidentes - Comité Central", desc:"Unitec Discovery", old:true},
   {fecha:"2026-09-23", hora:"", titulo:"Cumpleaños profe Stefy", desc:"Unitec Discovery", old:true},
   {fecha:"2026-09-30", hora:"", titulo:"Plazo cuota 1 de 2 · $30 · Fondo Nivel Inicial UD", desc:"Unitec Discovery"},
-  {fecha:"2026-10-29", hora:"", titulo:"Halloween", desc:"Actividad en coordinación con el Comité Central de Padres de Familia de UD (pendiente directrices)"},
-  {fecha:"2026-10-29", hora:"", titulo:"Día de Difuntos", desc:"Día de Difuntos y Fiestas de Cuenca: compartir típico con los pequeños, Colada Morada y Guagua de Pan"},
+  {fecha:"2026-10-29", hora:"", titulo:"Halloween", desc:"Actividad en coordinación con el Comité Central de Padres de Familia de UD (pendiente directrices)", old:true},
+  {fecha:"2026-10-29", hora:"", titulo:"Día de Difuntos", desc:"Día de Difuntos y Fiestas de Cuenca: compartir típico con los pequeños, Colada Morada y Guagua de Pan", old:true},
   {fecha:"2026-12-17", hora:"18:30", titulo:"Circo de la Navidad", desc:"Unitec presenta El Gran Circo de la Navidad · Teatro Pumapungo, Cuenca · Entrada general $7"},
-  {fecha:"2026-12-22", hora:"", titulo:"Concurso de ventanas", desc:"Concurso de Decoración de Ventanas · Organiza el Consejo Estudiantil de Unitec (directrices y rúbrica en el PDF)"}
+  {fecha:"2026-12-22", hora:"", titulo:"Concurso de ventanas", desc:"Concurso de Decoración de Ventanas · Organiza el Consejo Estudiantil de Unitec (directrices y rúbrica en el PDF)"},
+  {fecha:"2027-01-15", hora:"", titulo:"Plazo cuota 2 de 2 · $30", desc:"Fondo Nivel Inicial UD · segundo pago"}
 ];
 
 /* ============ NAV ============ */
@@ -975,7 +980,7 @@ function renderMiembros(filter=''){
     .filter(m => m.nombre.toLowerCase().includes(f) || m.estudiante.toLowerCase().includes(f))
     .map(m => {
       if(m.retirado) return personRow(m.nombre, 'Representó a '+m.estudiante+'<br><span class="tag-estado tag-retirado">Estudiante retirado · '+m.retirado+'</span>', m.tel, false, true);
-      if(m.paralelo) return personRow(m.nombre, 'Representa a '+m.estudiante+'<br><span class="tag-estado tag-retirado">Cambio de Paralelo</span>', m.tel, false, true);
+      if(m.paralelo) return personRow(m.nombre, 'Representa a '+m.estudiante+'<br><span class="tag-estado tag-retirado">Cambio de Paralelo · '+m.paralelo+'</span>', m.tel, false, true);
       if(m.nuevo) return personRow(m.nombre, 'Representa a '+m.estudiante+'<br><span class="tag-estado tag-nuevo">Nuevo ingreso · '+m.nuevo+'</span>', m.tel);
       return personRow(m.nombre, 'Representa a '+m.estudiante, m.tel);
     })
@@ -988,7 +993,7 @@ function renderEstudiantes(filter=''){
     .filter(e => e.n.toLowerCase().includes(f))
     .map((e, i) => {
       const tag = e.paralelo
-        ? `<div class="person-sub"><span class="tag-estado tag-retirado">Cambio de Paralelo</span></div>`
+        ? `<div class="person-sub"><span class="tag-estado tag-retirado">Cambio de Paralelo · ${e.paralelo}</span></div>`
         : e.retirado
         ? `<div class="person-sub"><span class="tag-estado tag-retirado">Retirado · ${e.retirado}</span></div>`
         : e.nuevo
@@ -1221,13 +1226,32 @@ async function loadEstudiantesFinanzas(){
   if(!res.ok) throw new Error('estudiantes no disponible');
   const rows = parseCSV(await res.text());
   const header = rows[0];
-  const esRetirado = r => ['retirado','cambio de paralelo'].includes((r[1] || '').toLowerCase().trim());
-  const filas = rows.slice(1).filter(r => r[0] && r[1] && r[1].trim() !== '');
-  // Activos primero (en su orden del Sheet) y los retirados al final
-  const dataRows = filas.filter(r => !esRetirado(r)).concat(filas.filter(esRetirado));
+
+  // Las columnas se buscan por su nombre de encabezado, no por su posición,
+  // así la tabla sigue bien aunque se agregue una columna (p. ej. numeración).
+  const norm = t => (t || '').toString().normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,' ').trim();
+  const hdr = header.map(norm);
+  let iNom = hdr.indexOf('estudiante');
+  if(iNom < 0) iNom = rows.slice(1).some(r => /^\d+$/.test((r[0] || '').trim())) ? 1 : 0;
+  let iEst = hdr.indexOf('estado');       if(iEst < 0) iEst = iNom + 1;
+  let iTot = hdr.indexOf('aporte total'); if(iTot < 0) iTot = iNom + 2;
+
+  // Estados que no se contabilizan: van al final y en gris.
+  // Retirado primero y Cambio de Paralelo al último.
+  const ESPECIALES = { 'burt logan': { estado:'Cambio de Paralelo', fecha:'18-Nov' } };
+  const filas = rows.slice(1)
+    .filter(r => (r[iNom] || '').trim() && (r[iEst] || '').trim())
+    .map(r => {
+      const o = ESPECIALES[norm(r[iNom])];
+      const est = o ? o.estado : r[iEst].trim();
+      const e = norm(est);
+      const rank = e === 'retirado' ? 1 : (e === 'cambio de paralelo' ? 2 : 0);
+      return { r, est, rank, label: (o && o.fecha) ? est + ' · ' + o.fecha : est };
+    });
+  const ordenadas = [0,1,2].reduce((acc, k) => acc.concat(filas.filter(x => x.rank === k)), []);
 
   const conceptCols = [];
-  for(let c=3; c<header.length; c++){
+  for(let c = iTot + 1; c < header.length; c++){
     if(header[c] && header[c].trim() !== ''){
       conceptCols.push({ index:c, nombre: header[c] });
     }
@@ -1253,20 +1277,19 @@ async function loadEstudiantesFinanzas(){
   html += '<th class="fin-total-col">Total</th>';
   html += '</tr></thead><tbody>';
 
-  dataRows.forEach(row=>{
-    const estado = row[1] || 'Pendiente';
-    const retirado = esRetirado(row);
-    const tagClass = retirado ? 'tag-gris' : (estado.toLowerCase().trim() === 'pendiente' ? 'tag-pend' : 'tag-ok');
-    html += retirado ? '<tr class="fin-row-retirado">' : '<tr>';
-    html += `<td class="fin-sticky-1">${row[0]}</td>`;
-    html += `<td class="fin-sticky-2"><span class="tag ${tagClass}">${estado}</span></td>`;
+  ordenadas.forEach(x=>{
+    const row = x.r;
+    const tagClass = x.rank > 0 ? 'tag-gris' : (norm(x.est) === 'pendiente' ? 'tag-pend' : 'tag-ok');
+    html += x.rank > 0 ? '<tr class="fin-row-retirado">' : '<tr>';
+    html += `<td class="fin-sticky-1">${row[iNom]}</td>`;
+    html += `<td class="fin-sticky-2"><span class="tag ${tagClass}">${x.label}</span></td>`;
     conceptCols.forEach(c=>{
       const val = parseMoney(row[c.index]);
       html += val > 0
         ? `<td>$${val.toFixed(2)}</td>`
         : `<td class="fin-cell-pend">—</td>`;
     });
-    html += `<td class="fin-total-col">$${parseMoney(row[2]).toFixed(2)}</td>`;
+    html += `<td class="fin-total-col">$${parseMoney(row[iTot]).toFixed(2)}</td>`;
     html += '</tr>';
   });
   html += '</tbody></table>';
